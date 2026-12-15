@@ -1,0 +1,11 @@
+$ graphify install --project --platform minimax
+  references       ->  .minimax/skills/graphify/references
+  skill installed  ->  .minimax/skills/graphify/SKILL.md
+
+Project-scoped install. Add to version control:
+  git add .minimax/
+
+$ graphify minimax install
+error: unknown command 'minimax'
+Run 'graphify --help' for usage.
+Dedicated installer unavailable (exit 1); generic project install remains canonical.

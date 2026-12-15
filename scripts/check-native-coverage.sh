@@ -7,6 +7,10 @@ set -euo pipefail
 catalog_root=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 native_root="$catalog_root/fixtures/native"
 artifact_map="$catalog_root/fixtures/artifact-map.tsv"
+# Graphify platforms Repertoire has no target for yet. Their native snapshots
+# are tracked, but no catalog variant is declared until Repertoire can install
+# to them.
+pending_targets=(minimax)
 failures=0
 
 fail() {
@@ -25,8 +29,17 @@ fi
 
 while IFS= read -r platform; do
   [[ -n "$platform" ]] || continue
-  [[ -f "$catalog_root/platforms/$platform/SKILL.md" ]] ||
-    fail "catalog variant missing for $platform"
+  pending=false
+  for pending_target in "${pending_targets[@]}"; do
+    [[ "$platform" != "$pending_target" ]] || pending=true
+  done
+  if [[ "$pending" == true ]]; then
+    [[ ! -f "$catalog_root/platforms/$platform/SKILL.md" ]] ||
+      fail "pending platform $platform has a catalog variant; remove it from pending_targets"
+  else
+    [[ -f "$catalog_root/platforms/$platform/SKILL.md" ]] ||
+      fail "catalog variant missing for $platform"
+  fi
 
   project_root="$native_root/$platform/project"
   [[ -d "$project_root" ]] || continue

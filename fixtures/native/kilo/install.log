@@ -10,8 +10,8 @@ Done. Open your AI coding assistant and type:
 
   /graphify .
 
-Prefer a hosted version? Try the graphify platform free for 14 days:
-https://app.graphify.com
+Prefer a hosted version? Graphify Cloud has a free plan, no card required:
+https://app.graphify.com/signup?utm_source=cli&utm_medium=terminal&utm_campaign=oss&utm_content=install
 
 
 $ graphify kilo install
@@ -23,8 +23,8 @@ Done. Open your AI coding assistant and type:
 
   /graphify .
 
-Prefer a hosted version? Try the graphify platform free for 14 days:
-https://app.graphify.com
+Prefer a hosted version? Graphify Cloud has a free plan, no card required:
+https://app.graphify.com/signup?utm_source=cli&utm_medium=terminal&utm_campaign=oss&utm_content=install
 
 graphify section written to <FIXTURE_ROOT>/project/AGENTS.md
   .kilo/plugins/graphify.js  ->  tool.execute.before hook written

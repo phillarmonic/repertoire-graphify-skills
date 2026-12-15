@@ -116,5 +116,9 @@ the catalog.
   installation.
 - Compact pointer files should activate the global skill without duplicating
   the full platform bundle in a project.
+- When Graphify adds a platform Repertoire does not target yet, keep its native
+  fixture snapshot, list it in `pending_targets` in
+  `scripts/check-native-coverage.sh`, and add the catalog bundle and variant
+  only once Repertoire supports that target.
 - Installation, update, and removal must preserve unrelated user content.
 - All validation must pass on Linux and Windows before publishing.

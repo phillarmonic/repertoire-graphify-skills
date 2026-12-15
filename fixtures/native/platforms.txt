@@ -16,6 +16,7 @@ antigravity
 antigravity-windows
 windows
 kimi
+minimax
 amp
 agents
 devin

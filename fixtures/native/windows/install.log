@@ -1,4 +1,10 @@
 $ graphify install --project --platform windows
+graphify section written to <FIXTURE_ROOT>/project/CLAUDE.md
+  .claude/settings.json  ->  PreToolUse hooks registered (Bash|Grep search + Read/Glob)
+  .claude/settings.json  ->  SessionStart hook registered (compact: resets the nudge budget)
+
+Claude Code will now check the knowledge graph before answering
+codebase questions and rebuild it after code changes.
   references       ->  .claude/skills/graphify/references
   skill installed  ->  .claude/skills/graphify/SKILL.md
   CLAUDE.md        ->  created at .claude/CLAUDE.md
@@ -10,15 +16,9 @@ Done. Open your AI coding assistant and type:
 
   /graphify .
 
-Prefer a hosted version? Try the graphify platform free for 14 days:
-https://app.graphify.com
+Prefer a hosted version? Graphify Cloud has a free plan, no card required:
+https://app.graphify.com/signup?utm_source=cli&utm_medium=terminal&utm_campaign=oss&utm_content=install
 
-graphify section written to <FIXTURE_ROOT>/project/CLAUDE.md
-  .claude/settings.json  ->  PreToolUse hooks registered (Bash|Grep search + Read/Glob)
-  .claude/settings.json  ->  SessionStart hook registered (compact: resets the nudge budget)
-
-Claude Code will now check the knowledge graph before answering
-codebase questions and rebuild it after code changes.
 
 Project-scoped install. Add to version control:
   git add .claude/ CLAUDE.md
