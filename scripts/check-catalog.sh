@@ -177,15 +177,15 @@ while IFS= read -r target; do
     --target "$target" \
     --with-hooks >/dev/null
 
-  if ! find "$target_project" -type f -path '*/graphify/SKILL.md' \
-    -print -quit | grep -q .; then
+  if ! grep -q . < <(find "$target_project" -type f \
+    -path '*/graphify/SKILL.md' -print -quit); then
     echo "Target $target did not install a Graphify skill bundle." >&2
     exit 1
   fi
 
   run_repertoire "$target_project" --project remove graphify >/dev/null
-  if find "$target_project" -type f -path '*/graphify/SKILL.md' \
-    -print -quit | grep -q .; then
+  if grep -q . < <(find "$target_project" -type f \
+    -path '*/graphify/SKILL.md' -print -quit); then
     echo "Target $target left its Graphify skill bundle after removal." >&2
     exit 1
   fi
